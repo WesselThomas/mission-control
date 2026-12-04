@@ -8,15 +8,26 @@ async def satellite(sat_id, telemetry_queue):
             if random.random() < 0.05:
                 raise RuntimeError(f"Satellite malfunction!")
 
-            telemetry = (sat_id, random.randint(35, 42))
-            await telemetry_queue.put(telemetry)
+            telemetry = await asyncio.wait_for(
+                generate_telemetry(sat_id),
+                timeout=2.0
+            )
 
-            await asyncio.sleep(random.uniform(1, 3))
+            await telemetry_queue.put(telemetry)
+            print(f"SAT-{sat_id}: Telemetry received")
+
+        except asyncio.TimeoutError:
+            print(f"SAT-{sat_id}: TIMEOUT")
 
         except Exception as e:
             print(f"SAT-{sat_id}: ERROR - {e}")
             await asyncio.sleep(2)
             print(f"SAT-{sat_id}: RECOVERED")
+
+async def generate_telemetry(sat_id):
+    await asyncio.sleep(random.uniform(0.1, 4))
+
+    return sat_id, random.randint(35, 42)
 
 async def process_telemetry(telemetry_queue):
     while True:
