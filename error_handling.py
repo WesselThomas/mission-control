@@ -15,6 +15,8 @@ async def satellite(sat_id, telemetry_queue):
 
         except Exception as e:
             print(f"SAT-{sat_id}: ERROR - {e}")
+            await asyncio.sleep(2)
+            print(f"SAT-{sat_id}: RECOVERED")
 
 async def process_telemetry(telemetry_queue):
     while True:
