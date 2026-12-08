@@ -20,3 +20,9 @@ Add error handling per satellite so the entire controller does not crash if a si
 
 
 
+3 - semaphore.py
+
+
+
+Add a semaphore limiting 3 satellites at a time to communicate telemetry.
+
